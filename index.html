@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mother Day Love Game ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ff7eb3,#ffb6c1,#ffe4e1);
+}
+
+.page{
+display:none;
+width:100%;
+height:100vh;
+justify-content:center;
+align-items:center;
+padding:15px;
+}
+
+.active{
+display:flex;
+animation:fade .5s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.95);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.card{
+width:100%;
+max-width:420px;
+background:rgba(255,255,255,0.18);
+backdrop-filter:blur(12px);
+padding:22px;
+border-radius:28px;
+text-align:center;
+box-shadow:0 8px 25px rgba(0,0,0,0.2);
+}
+
+h1{
+color:white;
+font-size:26px;
+margin-bottom:10px;
+}
+
+p{
+color:white;
+line-height:1.7;
+margin-bottom:14px;
+}
+
+.photo{
+width:190px;
+height:190px;
+object-fit:cover;
+border-radius:22px;
+border:4px solid white;
+margin-bottom:15px;
+}
+
+button{
+border:none;
+padding:13px 20px;
+border-radius:14px;
+font-weight:700;
+cursor:pointer;
+font-size:15px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.yesBtn{
+background:#ff2e7a;
+color:white;
+}
+
+.noBtn{
+background:white;
+color:#ff2e7a;
+position:absolute;
+}
+
+.area{
+position:relative;
+height:120px;
+}
+
+#kissGame,
+#finalRain{
+width:100%;
+height:260px;
+background:rgba(255,255,255,0.15);
+border-radius:20px;
+position:relative;
+overflow:hidden;
+}
+
+.kiss{
+position:absolute;
+font-size:36px;
+animation:fall 4s linear forwards;
+cursor:pointer;
+user-select:none;
+}
+
+@keyframes fall{
+
+from{
+transform:translateY(-70px);
+opacity:1;
+}
+
+to{
+transform:translateY(330px);
+opacity:0;
+}
+
+}
+
+.option{
+width:100%;
+margin-top:10px;
+background:white;
+color:#ff2e7a;
+}
+
+.cat{
+width:130px;
+height:130px;
+object-fit:contain;
+margin-bottom:10px;
+}
+
+.message{
+background:rgba(255,255,255,0.12);
+padding:16px;
+border-radius:18px;
+font-weight:600;
+}
+
+.big{
+font-size:70px;
+margin-top:10px;
+}
+
+@media(max-width:480px){
+
+.photo{
+width:160px;
+height:160px;
+}
+
+h1{
+font-size:22px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+<div class="card">
+
+<h1>Accept My Gift 🎁</h1>
+
+<img src="photo.jpg" class="photo">
+
+<p>
+Special Mother Day surprise for my babyyyy ❤️
+</p>
+
+<div class="area">
+
+<button class="yesBtn"
+id="yesBtn"
+style="position:absolute;left:18%;top:25px;">
+YES 💖
+</button>
+
+<button class="noBtn"
+id="noBtn"
+style="right:18%;top:25px;">
+NO 😭
+</button>
+
+</div>
+
+<p id="cuteMsg"></p>
+
+</div>
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+<div class="card">
+
+<h1>Catch The Kisses 💋</h1>
+
+<img src="photo.jpg" class="photo">
+
+<p>
+Catch 5 kisses for your reward ❤️
+</p>
+
+<p id="score">
+Kisses : 0 / 5
+</p>
+
+<div id="kissGame"></div>
+
+<button class="yesBtn"
+id="nextBtn"
+style="display:none;margin-top:15px;">
+Next 💖
+</button>
+
+</div>
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+
+<div class="card">
+
+<h1>Question Game 🥺</h1>
+
+<p>
+Un babyy ah evolo pudikum? ❤️
+</p>
+
+<button class="option"
+onclick="wrongAnswer()">
+Konjm pudikum 😭
+</button>
+
+<button class="option"
+onclick="wrongAnswer()">
+Rombaa pudikuma 😌
+</button>
+
+<button class="yesBtn option"
+onclick="correctAnswer()">
+Rombaaaaaaaaaaaaaaa pudikum ❤️
+</button>
+
+<p id="answer"></p>
+
+</div>
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+
+<div class="card">
+
+<img class="cat"
+src="https://cdn-icons-png.flaticon.com/512/616/616430.png">
+
+<h1>Hugs & Kisses 🤗💋</h1>
+
+<p>
+Big hugs 🤗<br>
+Unlimited kisses 💋<br>
+Flowers for my mommy 🌸
+</p>
+
+<div class="big">
+💐🤗💖
+</div>
+
+<button class="yesBtn"
+onclick="showPage(5)"
+style="margin-top:15px;">
+Open Message 💌
+</button>
+
+</div>
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+
+<div class="card">
+
+<h1>Mother Day Message ❤️</h1>
+
+<img src="photo.jpg" class="photo">
+
+<p class="message">
+
+Happy Mother Day en chellamaana mummyyyy 🌸❤️
+<br><br>
+
+Nee en life la vandhadhuku aprm dhan
+en life romba beautiful ah maari pochu 🥺💖
+<br><br>
+
+Un smile,
+un care,
+un love ellame enaku romba special da babyyy ❤️
+<br><br>
+
+Sometimes naan unna hurt panniruken 😔💔
+Adhuku naan really sorry da mummyyyy 🥺
+<br><br>
+
+Nee enaku girlfriend mattum illa…
+Nee en comfort,
+en happiness,
+en peace,
+en forever person ❤️🌎
+<br><br>
+
+Enaku evlo problems irundhalum
+un kitta pesina aprm dhan calm ah feel aagudhu 💖
+<br><br>
+
+Un hugs ah vida safe place vera edhuvum illa 🤗❤️
+<br><br>
+
+Thank you for loving me,
+caring me,
+supporting me
+and staying beside me always 🥺🌸
+<br><br>
+
+I promise…
+Naan unna forever love pannuvan,
+care pannuvan,
+protect pannuvan
+and daily unlimited kisses kudupan 💋💋💋
+<br><br>
+
+Ubbbbbbbbbbaaaaaaaaaaaaaaahhhhhhhhhhhhhhhhhhh 💋❤️
+
+</p>
+
+<button class="yesBtn"
+onclick="showPage(6)"
+style="margin-top:15px;">
+Final Surprise 💋
+</button>
+
+</div>
+</div>
+
+<!-- PAGE 6 -->
+
+<div class="page" id="page6">
+
+<div class="card">
+
+<h1>Infinite Kisses For My Mummyyyy 💋</h1>
+
+<p style="font-size:18px;font-weight:700;">
+
+Ubbbbbbbbbbaaaaaaaaaaaaaaahhhhhhhhhhhhhhhhhhh 💋❤️
+
+</p>
+
+<p>
+Unlimited kisses forever for my babyyyy 💖
+</p>
+
+<div id="finalRain"></div>
+
+</div>
+</div>
+
+<script>
+
+function showPage(page){
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.remove('active'));
+
+document.getElementById('page'+page)
+.classList.add('active');
+
+if(page===6){
+startFinalRain();
+}
+
+}
+
+const cuteMessages=[
+
+'Please accept my gift 🥺',
+'Only YES allowed ❤️',
+'Dont say no babyyyy 😭',
+'Pleaseeeee mommy 🌸'
+
+];
+
+let msgIndex=0;
+
+const noBtn=document.getElementById('noBtn');
+const cuteMsg=document.getElementById('cuteMsg');
+
+function moveNoButton(){
+
+noBtn.style.left=Math.random()*180+'px';
+noBtn.style.top=Math.random()*60+'px';
+noBtn.style.right='unset';
+
+cuteMsg.innerText=
+cuteMessages[msgIndex % cuteMessages.length];
+
+msgIndex++;
+
+}
+
+noBtn.addEventListener('click',moveNoButton);
+noBtn.addEventListener('touchstart',moveNoButton);
+
+document.getElementById('yesBtn')
+.onclick=()=>showPage(2);
+
+const kissGame=document.getElementById('kissGame');
+const score=document.getElementById('score');
+const nextBtn=document.getElementById('nextBtn');
+
+let collected=0;
+let finished=false;
+
+function createKiss(){
+
+if(finished) return;
+
+const kiss=document.createElement('div');
+
+kiss.className='kiss';
+
+kiss.innerHTML='💋';
+
+kiss.style.left=
+Math.random()*(kissGame.clientWidth-40)+'px';
+
+kiss.style.fontSize=
+(25 + Math.random()*20)+'px';
+
+kissGame.appendChild(kiss);
+
+function collectKiss(){
+
+if(kiss.dataset.done) return;
+
+kiss.dataset.done='yes';
+
+collected++;
+
+score.innerText=
+'Kisses : '+collected+' / 5';
+
+kiss.remove();
+
+if(collected>=5){
+
+finished=true;
+
+nextBtn.style.display='inline-block';
+
+}
+
+}
+
+kiss.onclick=collectKiss;
+kiss.ontouchstart=collectKiss;
+
+setTimeout(()=>{
+
+if(kiss.parentNode){
+kiss.remove();
+}
+
+},4000);
+
+}
+
+setInterval(()=>{
+
+if(!finished){
+createKiss();
+}
+
+},900);
+
+nextBtn.onclick=()=>showPage(3);
+
+function wrongAnswer(){
+
+document.getElementById('answer')
+.innerText=
+'Wrong answer 😭 Try again babyyyy ❤️';
+
+}
+
+function correctAnswer(){
+
+document.getElementById('answer')
+.innerText='Correcttttt ❤️';
+
+setTimeout(()=>showPage(4),1200);
+
+}
+
+let started=false;
+
+function startFinalRain(){
+
+if(started) return;
+
+started=true;
+
+const finalRain=
+document.getElementById('finalRain');
+
+setInterval(()=>{
+
+const kiss=document.createElement('div');
+
+kiss.className='kiss';
+
+kiss.innerHTML='💋';
+
+kiss.style.left=
+Math.random()*(finalRain.clientWidth-40)+'px';
+
+kiss.style.fontSize=
+(25 + Math.random()*25)+'px';
+
+finalRain.appendChild(kiss);
+
+setTimeout(()=>{
+kiss.remove();
+},4000);
+
+},120);
+
+}
+
+</script>
+
+</body>
+</html>
